@@ -7,13 +7,18 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+# Dependencies and build output
 node_modules
 dist
 dist-ssr
+coverage
+*.tsbuildinfo
 *.local
+.env*
 
-# Config
+# Old endpoint config that may still exist in older checkouts; never commit it
 src/config/api.js
+frontend/src/config/api.js
 
 # Editor directories and files
 .vscode/*

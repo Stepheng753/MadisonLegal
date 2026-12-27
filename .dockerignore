@@ -1,7 +1,11 @@
 .git
 .github
+docs
+scripts
 **/node_modules
 **/dist
+**/coverage
 **/.env*
-logs
-docs
+**/*.log
+# Untracked leftover endpoint config from older checkouts
+**/src/config

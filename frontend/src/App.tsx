@@ -1,0 +1,47 @@
+import { useEffect } from "react";
+import { Navigate, Routes, Route, useLocation } from "react-router-dom";
+import Layout from "./components/layout/Layout";
+import Home from "./pages/Home";
+import HowAutomationWorks from "./pages/HowAutomationWorks";
+import Security from "./pages/Security";
+import MeetTheFounders from "./pages/MeetTheFounders";
+import Demo from "./pages/Demo";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
+import TermsAndConditions from "./pages/TermsAndConditions";
+
+function ScrollToTop() {
+    const { pathname } = useLocation();
+
+    useEffect(() => {
+        window.scrollTo(0, 0);
+    }, [pathname]);
+
+    return null;
+}
+
+function App() {
+    return (
+        <>
+            <ScrollToTop />
+            <Routes>
+                {/* Demo — standalone page with its own header/footer */}
+                <Route path="/demo" element={<Demo />} />
+                {/* Main site inside Layout */}
+                <Route path="/" element={<Layout />}>
+                    {/* Index route for Home */}
+                    <Route index element={<Home />} />
+                    {/* Other Page Routes */}
+                    <Route path="how-automation-works" element={<HowAutomationWorks />} />
+                    <Route path="security" element={<Security />} />
+                    <Route path="meet-the-founders" element={<MeetTheFounders />} />
+                    <Route path="privacy-policy" element={<PrivacyPolicy />} />
+                    <Route path="terms-and-conditions" element={<TermsAndConditions />} />
+                    {/* Unknown and retired URLs go home */}
+                    <Route path="*" element={<Navigate to="/" replace />} />
+                </Route>
+            </Routes>
+        </>
+    );
+}
+
+export default App;
