@@ -3,16 +3,14 @@ name: Deploy to Flash-Server
 on:
   push:
     branches: [ main ]
+  workflow_dispatch:
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout Code
-        uses: actions/checkout@v4
-
       - name: Connect to Tailscale
-        uses: tailscale/github-action@v2
+        uses: tailscale/github-action@v3
         with:
           oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
           oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
@@ -24,16 +22,9 @@ jobs:
           host: ${{ secrets.SERVER_IP }}
           username: flash-server
           key: ${{ secrets.SSH_PRIVATE_KEY }}
+          script_stop: true
           script: |
-            export NVM_DIR="$HOME/.nvm"
-            [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
-
-            echo "🚀 Deploying MadisonLegal..."
-            cd ~/Development/MadisonLegal
-            git pull origin main
-            npm install
-            npm run build
-
-            sudo nginx -t
-            sudo systemctl reload nginx
-            echo "✅ MadisonLegal Deployed Successfully!"
+            cd /home/flash-server/Development/MadisonLegal
+            git checkout -q main
+            git pull --ff-only origin main
+            docker compose up -d --build --wait
