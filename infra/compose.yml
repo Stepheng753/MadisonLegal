@@ -9,6 +9,7 @@ services:
     restart: unless-stopped
     labels:
       - traefik.enable=true
+      - dev.dozzle.group=web-standalone
       - traefik.http.routers.madisonlegal.rule=Host(`madisonlegal.ai`) || Host(`www.madisonlegal.ai`)
       - traefik.http.routers.madisonlegal.entrypoints=websecure
       - traefik.http.services.madisonlegal.loadbalancer.server.port=80
